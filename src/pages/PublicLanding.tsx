@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PublicHeader } from "@/components/public/PublicHeader";
 import { PublicHeroGallery } from "@/components/public/PublicHeroGallery";
 import { supabase } from "@/integrations/supabase/client";
+import { validateContactInquiry } from "@/lib/contactValidation";
 
 export const PUBLIC_SERVICES = ["weddings", "events", "teaching"] as const;
 type Service = (typeof PUBLIC_SERVICES)[number];
@@ -37,27 +38,43 @@ export default function PublicLanding() {
     event.preventDefault();
     if (!service) return;
     const form = new FormData(event.currentTarget);
-    if (String(form.get("website") || "")) return;
-    const name = String(form.get("name") || "").trim();
-    const email = String(form.get("email") || "").trim();
-    const message = String(form.get("message") || "").trim();
-    const date = String(form.get("date") || "").trim();
-    const venue = String(form.get("venue") || "").trim();
-    if (name.length < 2 || !/^\S+@\S+\.\S+$/.test(email) || message.length < 8) {
-      setError("Please add your name, a valid email, and a few words about what you have in mind.");
+    const checked = validateContactInquiry({
+      service,
+      name: String(form.get("name") || ""),
+      email: String(form.get("email") || ""),
+      message: String(form.get("message") || ""),
+      date: String(form.get("date") || ""),
+      venue: String(form.get("venue") || ""),
+      website: String(form.get("website") || ""),
+    });
+    if ("error" in checked) {
+      setError(checked.error);
       return;
     }
+    if (checked.honeypot) return;
     setStatus("sending");
     setError("");
-    const { error: submitError } = await supabase.functions.invoke("send-contact-email", {
-      body: { name, email, message, vertical: service, date, venue },
-    });
-    if (submitError) {
+    try {
+      const { data, error: submitError } = await supabase.functions.invoke("send-contact-email", {
+        body: {
+          name: checked.data.name,
+          email: checked.data.email,
+          message: checked.data.message,
+          vertical: checked.data.service,
+          date: checked.data.date,
+          venue: checked.data.venue,
+        },
+      });
+      if (submitError || !data?.success) {
+        setStatus("error");
+        setError("That did not send. Please try once more, or email parker@veepo.ca directly.");
+        return;
+      }
+      setStatus("sent");
+    } catch {
       setStatus("error");
       setError("That did not send. Please try once more, or email parker@veepo.ca directly.");
-      return;
     }
-    setStatus("sent");
   };
 
   return (
