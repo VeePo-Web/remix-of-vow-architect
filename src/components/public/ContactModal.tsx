@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, LoaderCircle, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useKeyboardOffset } from "@/hooks/useKeyboardOffset";
+import { useSmoothScroll } from "@/components/SmoothScrollProvider";
 import {
   validateContactInquiry,
   type ContactFieldErrors,
@@ -26,8 +27,7 @@ export function ContactModal({ open, service, onOpenChange }: ContactModalProps)
   const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
   const [submitError, setSubmitError] = useState("");
   const keyboardOffset = useKeyboardOffset();
-  const pushedHistoryRef = useRef(false);
-  const closingFromPopRef = useRef(false);
+  const lenis = useSmoothScroll();
 
   useEffect(() => {
     if (!open) {
@@ -37,29 +37,11 @@ export function ContactModal({ open, service, onOpenChange }: ContactModalProps)
       return;
     }
 
-    if (!pushedHistoryRef.current) {
-      window.history.pushState({ contactModal: true }, "");
-      pushedHistoryRef.current = true;
-    }
-
-    const handlePopState = () => {
-      if (pushedHistoryRef.current) {
-        pushedHistoryRef.current = false;
-        closingFromPopRef.current = true;
-        onOpenChange(false);
-      }
-    };
-
-    window.addEventListener("popstate", handlePopState);
+    lenis?.stop();
     return () => {
-      window.removeEventListener("popstate", handlePopState);
-      if (pushedHistoryRef.current && !closingFromPopRef.current) {
-        pushedHistoryRef.current = false;
-        window.history.back();
-      }
-      closingFromPopRef.current = false;
+      lenis?.start();
     };
-  }, [open, onOpenChange]);
+  }, [open, lenis]);
 
   const clearFieldError = (field: keyof ContactFieldErrors) => {
     if (fieldErrors[field]) {
@@ -124,6 +106,9 @@ export function ContactModal({ open, service, onOpenChange }: ContactModalProps)
         <Dialog.Overlay className="contact-modal__overlay" />
         <Dialog.Content
           className="contact-modal__content"
+          data-lenis-prevent
+          onInteractOutside={(event) => event.preventDefault()}
+          onPointerDownOutside={(event) => event.preventDefault()}
           style={keyboardOffset > 0 ? { paddingBottom: `${keyboardOffset + 24}px` } : undefined}
         >
           <div className="contact-modal__topbar">
