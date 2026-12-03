@@ -1,22 +1,18 @@
-// Gawryletz Music — luxury editorial email template
-// Warm-white paper, gold accent, Cormorant-style serif. Inlined styles for email clients.
+// Gawryletz Music Services — bold minimalist monochrome email template
+// Fantasy-inspired high-contrast typography, pure black on white, 1px rules.
 
 export const BRAND = {
   name: 'Gawryletz Music Services',
   shortName: 'Gawryletz Music',
-  tagline: 'Pianist · Ceremony · Event · Mentorship',
   website: 'https://gawryletzmusic.com',
   email: 'parker@veepo.ca',
   colors: {
-    paper: '#faf8f5',
-    paperAlt: '#f3efe7',
-    ink: '#141414',
-    inkSoft: '#2d2a26',
-    muted: '#6b665e',
-    rule: '#d8d2c6',
-    gold: '#c9a84c',
-    goldDeep: '#a8852b',
+    white: '#ffffff',
+    ink: '#000000',
+    muted: '#666666',
+    rule: '#e5e5e5',
   },
+  font: "-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif",
 } as const;
 
 export function escapeHtml(s: string): string {
@@ -25,123 +21,87 @@ export function escapeHtml(s: string): string {
   );
 }
 
-export function emailWrapper(content: string, preheader: string): string {
-  const c = BRAND.colors;
+export interface InquiryEmailProps {
+  name: string;
+  email: string;
+  message: string;
+  serviceLabel?: string;
+  timestamp: string;
+}
+
+export function buildInquiryEmail({
+  name,
+  email,
+  message,
+  serviceLabel,
+  timestamp,
+}: InquiryEmailProps): string {
+  const { white, ink, muted, rule } = BRAND.colors;
+  const font = BRAND.font;
+  const firstName = name.split(/\s+/)[0] || name;
+  const preheader = serviceLabel
+    ? `${serviceLabel} inquiry from ${name}`
+    : `New inquiry from ${name}`;
+
   return `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
-<title>${BRAND.shortName}</title>
+<title>New inquiry — ${escapeHtml(name)}</title>
 </head>
-<body style="margin:0;padding:0;background:${c.paper};font-family:Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased;color:${c.ink};">
+<body style="margin:0;padding:0;background:${white};font-family:${font};-webkit-font-smoothing:antialiased;color:${ink};">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(preheader)}</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${c.paper};">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${white};">
     <tr>
-      <td align="center" style="padding:56px 20px;">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid ${c.rule};">
-          ${content}
+      <td align="center" style="padding:48px 24px 64px;">
+        <table role="presentation" width="580" cellpadding="0" cellspacing="0" style="max-width:580px;width:100%;background:${white};">
+          <tr>
+            <td style="padding:0 0 32px;border-bottom:1px solid ${ink};">
+              ${serviceLabel ? `<p style="margin:0 0 14px;font-family:${font};font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:${muted};">${escapeHtml(serviceLabel)}</p>` : ''}
+              <h1 style="margin:0;font-family:${font};font-size:48px;font-weight:700;line-height:1.02;letter-spacing:-0.035em;color:${ink};">New inquiry</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:36px 0 28px;border-bottom:1px solid ${rule};">
+              <p style="margin:0 0 8px;font-family:${font};font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${muted};">From</p>
+              <p style="margin:0;font-family:${font};font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-0.025em;color:${ink};">${escapeHtml(name)}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 0;border-bottom:1px solid ${rule};">
+              <p style="margin:0 0 8px;font-family:${font};font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${muted};">Email</p>
+              <p style="margin:0;font-family:${font};font-size:18px;font-weight:500;line-height:1.4;color:${ink};">
+                <a href="mailto:${escapeHtml(email)}" style="color:${ink};text-decoration:none;border-bottom:1px solid ${ink};">${escapeHtml(email)}</a>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px 0 36px;border-bottom:1px solid ${rule};">
+              <p style="margin:0 0 12px;font-family:${font};font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:${muted};">Message</p>
+              <p style="margin:0;font-family:${font};font-size:18px;font-weight:400;line-height:1.65;color:${ink};white-space:pre-wrap;">${escapeHtml(message)}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:36px 0 40px;">
+              <a href="mailto:${escapeHtml(email)}" style="display:inline-block;padding:16px 32px;background:${ink};color:${white};font-family:${font};font-size:14px;font-weight:700;letter-spacing:0.02em;text-decoration:none;">
+                Reply to ${escapeHtml(firstName)}
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 0 0;border-top:1px solid ${rule};">
+              <p style="margin:0;font-family:${font};font-size:12px;color:${muted};line-height:1.6;">
+                ${BRAND.name} &nbsp;·&nbsp; ${escapeHtml(timestamp)} MT
+              </p>
+            </td>
+          </tr>
         </table>
-        <p style="margin:24px 0 0;font-family:Georgia,serif;font-size:11px;letter-spacing:3px;color:${c.muted};text-transform:uppercase;">
-          gawryletz&nbsp;·&nbsp;music
-        </p>
       </td>
     </tr>
   </table>
 </body>
 </html>`;
-}
-
-export function emailHeader(eyebrow: string, title: string): string {
-  const c = BRAND.colors;
-  return `
-  <tr>
-    <td style="padding:56px 56px 40px;text-align:center;background:#ffffff;">
-      <p style="margin:0 0 28px;font-family:Georgia,serif;font-size:11px;letter-spacing:6px;color:${c.muted};text-transform:uppercase;">
-        Gawryletz · Music
-      </p>
-      <div style="width:40px;height:1px;background:${c.gold};margin:0 auto 28px;"></div>
-      <p style="margin:0 0 14px;font-family:Georgia,serif;font-size:11px;letter-spacing:4px;color:${c.goldDeep};text-transform:uppercase;">
-        ${escapeHtml(eyebrow)}
-      </p>
-      <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:34px;line-height:1.2;letter-spacing:-0.3px;color:${c.ink};font-style:italic;">
-        ${escapeHtml(title)}
-      </h1>
-    </td>
-  </tr>`;
-}
-
-export function detailRows(rows: Array<[string, string]>): string {
-  const c = BRAND.colors;
-  return rows
-    .map(
-      ([label, value], i) => `
-      <tr>
-        <td style="padding:18px 0 18px;border-top:${i === 0 ? `1px solid ${c.rule}` : '0'};border-bottom:1px solid ${c.rule};font-family:Georgia,serif;font-size:10px;letter-spacing:3px;color:${c.muted};text-transform:uppercase;width:120px;vertical-align:top;">
-          ${escapeHtml(label)}
-        </td>
-        <td style="padding:18px 0 18px;border-top:${i === 0 ? `1px solid ${c.rule}` : '0'};border-bottom:1px solid ${c.rule};font-family:Georgia,serif;font-size:15px;color:${c.ink};line-height:1.6;">
-          ${value}
-        </td>
-      </tr>`
-    )
-    .join('');
-}
-
-export function messageBlock(message: string): string {
-  const c = BRAND.colors;
-  return `
-  <tr>
-    <td style="padding:8px 56px 0;">
-      <p style="margin:0 0 14px;font-family:Georgia,serif;font-size:10px;letter-spacing:3px;color:${c.muted};text-transform:uppercase;">
-        The Message
-      </p>
-      <div style="position:relative;padding:24px 28px;background:${c.paper};border-left:2px solid ${c.gold};">
-        <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.85;color:${c.inkSoft};font-style:italic;white-space:pre-wrap;">
-          ${escapeHtml(message) || '<span style="color:#9c958a;">(no message provided)</span>'}
-        </p>
-      </div>
-    </td>
-  </tr>`;
-}
-
-export function ctaBlock(label: string, url: string, note?: string): string {
-  const c = BRAND.colors;
-  return `
-  <tr>
-    <td align="center" style="padding:48px 56px 8px;">
-      <a href="${escapeHtml(url)}" style="display:inline-block;padding:16px 36px;font-family:Georgia,serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:${c.ink};background:#ffffff;border:1px solid ${c.ink};text-decoration:none;">
-        ${escapeHtml(label)}
-      </a>
-      ${note ? `<p style="margin:16px 0 0;font-family:Georgia,serif;font-size:12px;color:${c.muted};font-style:italic;">${escapeHtml(note)}</p>` : ''}
-    </td>
-  </tr>`;
-}
-
-export function emailFooter(reason: string): string {
-  const c = BRAND.colors;
-  const year = new Date().getFullYear();
-  return `
-  <tr>
-    <td style="padding:48px 56px 48px;text-align:center;background:#ffffff;border-top:1px solid ${c.rule};">
-      <div style="width:24px;height:1px;background:${c.gold};margin:0 auto 24px;"></div>
-      <p style="margin:0 0 6px;font-family:Georgia,serif;font-size:14px;color:${c.ink};font-style:italic;">
-        Gawryletz Music Services
-      </p>
-      <p style="margin:0 0 22px;font-family:Georgia,serif;font-size:11px;letter-spacing:3px;color:${c.muted};text-transform:uppercase;">
-        Pianist
-      </p>
-      <p style="margin:0 0 4px;font-family:Georgia,serif;font-size:12px;color:${c.muted};">
-        <a href="${BRAND.website}" style="color:${c.muted};text-decoration:none;border-bottom:1px solid ${c.rule};">gawryletzmusic.com</a>
-        &nbsp;·&nbsp;
-        <a href="mailto:${BRAND.email}" style="color:${c.muted};text-decoration:none;border-bottom:1px solid ${c.rule};">${BRAND.email}</a>
-      </p>
-      <p style="margin:20px 0 0;font-family:Georgia,serif;font-size:10px;letter-spacing:1px;color:#a59f93;line-height:1.7;">
-        ${escapeHtml(reason)}<br>
-        © ${year} Gawryletz Music. All rights reserved.
-      </p>
-    </td>
-  </tr>`;
 }
