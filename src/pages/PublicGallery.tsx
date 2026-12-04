@@ -1,10 +1,12 @@
-import { useEffect } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { PublicHeader } from "@/components/public/PublicHeader";
+import { ContactModal } from "@/components/public/ContactModal";
 import { publicGallery } from "@/data/publicGallery";
 
 export default function PublicGallery() {
+  const [modalOpen, setModalOpen] = useState(false);
+
   useEffect(() => {
     document.title = "Gallery | Gawryletz Music Services";
     document.querySelector('meta[name="description"]')?.setAttribute("content", "A photography-led collection of weddings, live events, piano teaching and performance details from Gawryletz Music Services.");
@@ -12,14 +14,14 @@ export default function PublicGallery() {
 
   return (
     <div className="public-site public-gallery-page">
-      <PublicHeader />
+      <PublicHeader onContact={() => setModalOpen(true)} />
       <main id="main-content">
         <header className="public-gallery-intro">
           <p className="public-kicker">Selected photographs · 01—{String(publicGallery.length).padStart(2, "0")}</p>
           <h1>The work,<br /><em>as it happened.</em></h1>
           <div>
             <p>Weddings, rooms, rehearsals, lessons, and the quiet preparation before a first note.</p>
-            <Link to="/">Start a conversation <ArrowRight aria-hidden="true" /></Link>
+            <button type="button" onClick={() => setModalOpen(true)}>Start a conversation <ArrowRight aria-hidden="true" /></button>
           </div>
         </header>
 
@@ -48,9 +50,11 @@ export default function PublicGallery() {
         <section className="public-gallery-close" aria-labelledby="gallery-close-title">
           <p className="public-kicker">Your moment</p>
           <h2 id="gallery-close-title">Let’s make something<br />worth remembering.</h2>
-          <Link to="/"><ArrowLeft aria-hidden="true" /> Begin a conversation</Link>
+          <button type="button" onClick={() => setModalOpen(true)}>Begin a conversation <ArrowRight aria-hidden="true" /></button>
         </section>
       </main>
+
+      <ContactModal open={modalOpen} service={null} onOpenChange={setModalOpen} />
     </div>
   );
 }

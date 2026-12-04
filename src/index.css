@@ -8747,15 +8747,21 @@ body:has(.now-playing-bar.is-visible) .md\\:hidden.fixed.bottom-0 {
 }
 
 .public-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); }
-.public-nav a {
+.public-nav a,
+.public-nav button {
   position: relative;
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   padding: 8px 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
 }
-.public-nav a::after {
+.public-nav a::after,
+.public-nav button::after {
   content: "";
   position: absolute;
   left: 0;
@@ -8768,7 +8774,8 @@ body:has(.now-playing-bar.is-visible) .md\\:hidden.fixed.bottom-0 {
   transition: transform 350ms var(--ease-out-expo);
 }
 .public-nav a:hover::after,
-.public-nav a.active::after { transform: scaleX(1); transform-origin: left; }
+.public-nav a.active::after,
+.public-nav button:hover::after { transform: scaleX(1); transform-origin: left; }
 
 .public-kicker {
   font-size: 12px;
@@ -8826,7 +8833,9 @@ body:has(.now-playing-bar.is-visible) .md\\:hidden.fixed.bottom-0 {
 .public-scroll-link,
 .public-hero__gallery,
 .public-gallery-intro a,
+.public-gallery-intro button,
 .public-gallery-close a,
+.public-gallery-close button,
 .public-success a {
   display: inline-flex;
   align-items: center;
@@ -8835,9 +8844,14 @@ body:has(.now-playing-bar.is-visible) .md\\:hidden.fixed.bottom-0 {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
 }
 .public-scroll-link { margin-top: 38px; }
-.public-scroll-link svg, .public-hero__gallery svg, .public-gallery-intro a svg, .public-gallery-close a svg, .public-success a svg { width: 15px; height: 15px; transition: transform 250ms ease; }
+.public-scroll-link svg, .public-hero__gallery svg, .public-gallery-intro a svg, .public-gallery-intro button svg, .public-gallery-close a svg, .public-gallery-close button svg, .public-success a svg { width: 15px; height: 15px; transition: transform 250ms ease; }
 .public-scroll-link:hover svg { transform: translateY(4px); }
 .public-hero-cta {
   margin-top: 34px;
@@ -8863,7 +8877,7 @@ body:has(.now-playing-bar.is-visible) .md\\:hidden.fixed.bottom-0 {
 .public-hero__photo-meta { position: absolute; z-index: 3; left: clamp(22px, 4vw, 64px); right: clamp(22px, 4vw, 64px); bottom: clamp(20px, 3.5vh, 40px); display: flex; align-items: center; justify-content: space-between; gap: 24px; color: hsl(var(--warm-white) / 0.72); }
 .public-hero__caption, .public-hero__position { margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
 .public-hero__position { font-variant-numeric: tabular-nums; }
-.public-hero__gallery:hover svg, .public-gallery-intro a:hover svg, .public-success a:hover svg { transform: translateX(4px); }
+.public-hero__gallery:hover svg, .public-gallery-intro a:hover svg, .public-gallery-intro button:hover svg, .public-gallery-close button:hover svg, .public-success a:hover svg { transform: translateX(4px); }
 
 .public-inquiry {
   padding: clamp(90px, 12vw, 180px) clamp(22px, 7vw, 112px);
@@ -9262,7 +9276,7 @@ body:has(.now-playing-bar.is-visible) .md\\:hidden.fixed.bottom-0 {
   .public-header { padding: 20px; }
   .public-wordmark { font-size: 19px; }
   .public-nav { gap: 16px; }
-  .public-nav a { font-size: 11px; }
+  .public-nav a, .public-nav button { font-size: 11px; }
   .public-hero { min-height: 92svh; }
   .public-hero__image { object-position: 48% center; }
   .public-hero__image--archive { object-position: 56% center; }
@@ -9324,7 +9338,7 @@ body:has(.now-playing-bar.is-visible) .md\\:hidden.fixed.bottom-0 {
 
 @media (prefers-reduced-motion: reduce) {
   .public-hero__image { animation: none; transform: none; }
-  .public-form-wrap, .public-gallery-item img, .public-nav a::after { transition: none; }
+  .public-form-wrap, .public-gallery-item img, .public-nav a::after, .public-nav button::after { transition: none; }
   .public-scroll-link { scroll-behavior: auto; }
 }
 

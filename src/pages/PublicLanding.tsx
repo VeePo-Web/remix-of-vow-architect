@@ -32,7 +32,7 @@ export default function PublicLanding() {
 
   return (
     <div className="public-site">
-      <PublicHeader />
+      <PublicHeader onContact={() => openContact(null)} />
       <main id="main-content">
         <section className="public-hero" aria-labelledby="public-title">
           <PublicHeroGallery />
